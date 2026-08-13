@@ -210,15 +210,36 @@ pantry-graph/
 
 ---
 
-## Deploying a hosted demo
+## Deploying a hosted demo (Render)
 
-Any Node-friendly free tier works (Render, Railway, Fly.io, Cyclic). General steps:
+`render.yaml` is included, so the fastest path is **New → Blueprint** on Render, point it at this repo, and it
+reads the config automatically. If you create the service manually instead, the `MODULE_NOT_FOUND: dotenv` error
+means the build step never ran — set these exactly:
 
-1. Push this repo to GitHub.
-2. Create a new Web Service pointing at the repo, build command `npm install`, start command `npm start`.
-3. Set the same environment variables from `.env` in the host's dashboard (never commit `.env`).
-4. Run `npm run seed` once against the live database (locally, pointed at the same `COGNODB_URI`, or via a one-off
-   job on the host).
+| Setting | Value |
+|---|---|
+| **Root Directory** | leave blank *only if* `package.json` sits at the repo root (i.e. you pushed the contents of `pantry-graph/`, not a parent folder). Otherwise set it to `pantry-graph`. |
+| **Build Command** | `npm install` |
+| **Start Command** | `npm start` |
+| **Environment** | Node |
+
+Then under **Environment → Environment Variables**, add `COGNODB_URI`, `COGNODB_USER`, `COGNODB_PASSWORD`,
+`COGNODB_DATABASE` from your `.env` — never commit `.env` itself (it's gitignored). `package-lock.json` is
+committed so Render's install is reproducible; don't delete it.
+
+After the first deploy, run the seed script once, pointed at the same database — either locally:
+
+```bash
+COGNODB_URI=... COGNODB_PASSWORD=... npm run seed
+```
+
+or as a Render **Shell** / one-off job on the deployed service.
+
+### Other hosts (Railway, Fly.io, Cyclic)
+
+Same three settings apply generically: build command `npm install`, start command `npm start`, and the four
+`COGNODB_*` env vars set in the host's dashboard.
+
 
 *(Fill in your live demo link and screen recording here before submitting.)*
 
