@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PantryGraph — cook from what you have</title>
+<meta name="description" content="A recipe box that thinks in graphs. Find what you can cook from your pantry, including ingredient substitution chains." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wordmark">
+      <span class="wordmark-main">PantryGraph</span>
+      <span class="wordmark-sub">a recipe box that thinks in graphs</span>
+    </div>
+    <nav class="topnav">
+      <button class="nav-link is-active" data-view="browse">Browse drawer</button>
+      <button class="nav-link" data-view="pantry">My pantry <span id="pantryCount" class="nav-count">0</span></button>
+    </nav>
+  </header>
+
+  <main id="app">
+
+    <!-- BROWSE VIEW -->
+    <section id="view-browse" class="view is-active">
+      <div class="filter-rail">
+        <label class="field">
+          <span class="field-label">Search the drawer</span>
+          <input id="searchInput" type="text" placeholder="tomato, curry, weeknight…" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span class="field-label">Cuisine</span>
+          <select id="cuisineFilter"><option value="">All cuisines</option></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Diet</span>
+          <select id="dietFilter"><option value="">Any diet</option></select>
+        </label>
+      </div>
+      <div id="browseResults" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- PANTRY VIEW -->
+    <section id="view-pantry" class="view">
+      <div class="pantry-panel">
+        <div class="pantry-panel-header">
+          <h2>What's in the pantry?</h2>
+          <p>Add what you have on hand. PantryGraph will trace substitution chains — not just exact matches — to find what you can cook.</p>
+        </div>
+        <div class="pantry-input-row">
+          <input id="pantrySearch" type="text" placeholder="Start typing an ingredient…" autocomplete="off" />
+          <div id="pantrySuggest" class="suggest-list"></div>
+        </div>
+        <div id="pantryChips" class="chip-row" aria-label="Ingredients you have"></div>
+
+        <div class="pantry-controls">
+          <label class="range-field">
+            <span>Substitution depth: <b id="hopsVal">1</b> hop<span id="hopsPlural">s</span></span>
+            <input id="hopsRange" type="range" min="0" max="3" value="1" />
+            <small>How far to trace stand-ins — e.g. coconut oil → margarine → butter is 2 hops.</small>
+          </label>
+          <label class="range-field">
+            <span>Missing ingredients allowed: <b id="missingVal">2</b></span>
+            <input id="missingRange" type="range" min="0" max="6" value="2" />
+            <small>Recipes with more required gaps than this are hidden.</small>
+          </label>
+        </div>
+      </div>
+
+      <div id="pantryResults" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- RECIPE DETAIL VIEW -->
+    <section id="view-detail" class="view">
+      <button id="backBtn" class="back-link">← Back to the drawer</button>
+      <div id="detailContent" class="detail-grid"></div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" referrerpolicy="no-referrer"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
